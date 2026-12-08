@@ -1,0 +1,180 @@
+.math-home {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.55rem;
+  color: #234672;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.math-page {
+  --math-panel: #fffcf5;
+  --math-rule: #cbbd9f;
+  --math-action: #234672;
+  --math-quiet: #625540;
+  --block-fill: #b9d7cc;
+  --block-line: #456a5e;
+  width: min(40rem, calc(100% - 2 * clamp(1rem, 5vw, 3rem)));
+}
+
+.math-page h1 {
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.65rem, 5vw, 2.2rem);
+  letter-spacing: -0.035em;
+}
+
+.math-choices,
+.math-options,
+.math-answer-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.math-choices { gap: 0.6rem 1rem; margin-bottom: 0.9rem; }
+
+.math-page button,
+.math-page input {
+  min-height: 44px;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--math-rule);
+  border-radius: 0.55rem;
+  color: inherit;
+  background: var(--math-panel);
+  font: inherit;
+}
+
+.math-page button { cursor: pointer; }
+
+.math-options button[aria-pressed="true"],
+.math-page .math-check {
+  border-color: var(--math-action);
+  background: var(--math-action);
+  color: white;
+  font-weight: 700;
+}
+
+.math-home:focus-visible,
+.math-entry a:focus-visible,
+.math-page :is(button, input):focus-visible {
+  outline: 2px solid #825619;
+  outline-offset: 3px;
+}
+
+.math-exercise {
+  padding: clamp(0.7rem, 3vw, 1.35rem);
+  border: 1px solid var(--math-rule);
+  border-radius: 0.9rem;
+  background: var(--math-panel);
+  text-align: center;
+}
+
+.math-equation {
+  margin: 0;
+  font-size: clamp(1.9rem, 8vw, 3rem);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.math-question { margin: 0.35rem 0 0.75rem; }
+
+.math-pictures {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 3.5rem;
+  margin-bottom: 1rem;
+}
+
+.math-apples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  max-width: 12rem;
+}
+
+.math-apple {
+  position: relative;
+  font-size: clamp(1.35rem, 5vw, 2rem);
+  line-height: 1.2;
+}
+
+.math-apple.is-removed::after {
+  position: absolute;
+  inset: 48% 0 auto;
+  height: 3px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: rotate(-38deg);
+  content: "";
+}
+
+.math-apple:not(.is-removed) + .is-removed { margin-inline-start: 0.35rem; }
+.math-empty-apples,
+.math-picture-sign { color: var(--math-quiet); font-size: 1.3rem; }
+
+.math-place-values {
+  width: min(100%, 32rem);
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+}
+
+.math-place-values th:first-child { width: 3rem; }
+.math-place-values thead th { padding-bottom: 0.25rem; color: var(--math-quiet); font-size: 0.82rem; }
+.math-place-values tbody th { padding-inline-start: 0.15rem; text-align: start; font-size: 0.9rem; }
+.math-place-values :is(td, tbody th) { border-top: 1px solid var(--math-rule); }
+.math-place-values td { padding: 0.4rem 0.15rem; }
+
+.math-blocks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 1.65rem;
+  margin-inline: auto;
+}
+
+.math-block {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  background-color: var(--block-fill);
+  box-shadow: inset 0 0 0 1px var(--block-line);
+}
+
+.math-block.tens {
+  width: 6px;
+  height: 25px;
+  background-image: repeating-linear-gradient(transparent 0 8%, var(--block-line) 8% 10%);
+}
+
+.math-block.hundreds {
+  width: 20px;
+  height: 20px;
+  background-image:
+    repeating-linear-gradient(transparent 0 8%, var(--block-line) 8% 10%),
+    repeating-linear-gradient(to right, transparent 0 8%, var(--block-line) 8% 10%);
+}
+
+.math-answer-form { justify-content: center; }
+.math-answer-form input { width: 5rem; text-align: center; }
+.math-answer-form input[aria-invalid="true"] { border-color: #9a452f; }
+.math-feedback { min-height: 1.65em; margin: 0.35rem 0 0; color: var(--math-quiet); }
+.math-page .math-next { border-color: transparent; background: transparent; color: var(--math-action); }
+
+.math-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

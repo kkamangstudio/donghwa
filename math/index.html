@@ -1,0 +1,56 @@
+---
+---
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f1e4">
+  <title>그림으로 수학 · {{ site.title | escape }}</title>
+  <link rel="icon" href="{{ '/assets/kkamang-donghwa.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/home.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/math.css' | relative_url }}">
+  <script src="{{ '/assets/math.js' | relative_url }}" defer></script>
+</head>
+<body>
+  <header class="site-header shell">
+    <a class="math-home" href="{{ '/' | relative_url }}">
+      <span aria-hidden="true">‹</span>
+      <img class="site-mark" src="{{ '/assets/kkamang-donghwa.png' | relative_url }}" alt="" width="36" height="36">
+      {{ site.title | escape }}
+    </a>
+  </header>
+
+  <main class="shell math-page">
+    <h1>그림으로 수학</h1>
+    <noscript><p>문제를 만들려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+    <div class="math-practice" hidden>
+      <div class="math-choices">
+        <div class="math-options" role="group" aria-label="연산 선택">
+          <button type="button" data-operation="add" aria-pressed="true">덧셈</button>
+          <button type="button" data-operation="subtract" aria-pressed="false">뺄셈</button>
+        </div>
+        <div class="math-options" role="group" aria-label="자리 수 선택">
+          <button type="button" data-digits="1" aria-pressed="true">한 자리</button>
+          <button type="button" data-digits="2" aria-pressed="false">두 자리</button>
+          <button type="button" data-digits="3" aria-pressed="false">세 자리</button>
+        </div>
+      </div>
+
+      <div class="math-exercise">
+        <p class="math-equation" aria-live="polite"></p>
+        <p class="math-question"></p>
+        <div class="math-pictures"></div>
+
+        <form class="math-answer-form" novalidate>
+          <label for="math-answer">내 답</label>
+          <input id="math-answer" type="text" inputmode="numeric" autocomplete="off" required>
+          <button type="submit" class="math-check">정답 확인</button>
+        </form>
+        <p class="math-feedback" id="math-feedback" role="status"></p>
+        <button type="button" class="math-next">새 문제 <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

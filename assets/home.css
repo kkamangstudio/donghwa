@@ -41,7 +41,23 @@ main {
 }
 
 .introduction {
-  margin: 0 0 2.25rem;
+  margin: 0 0 0.75rem;
+}
+
+.math-entry { margin: 0 0 2rem; }
+
+.math-entry a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid #cbbd9f;
+  border-radius: 0.55rem;
+  background: #fffcf5;
+  color: #234672;
+  font-weight: 650;
+  text-underline-offset: 0.18em;
 }
 
 #story-list-title {
